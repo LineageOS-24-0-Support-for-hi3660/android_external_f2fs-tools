@@ -684,6 +684,13 @@ void f2fs_init_configuration(void)
 	int i;
 
 	memset(&c, 0, sizeof(struct f2fs_configuration));
+#if defined(__ANDROID__) && defined(F2FS_HUAWEI_EMUI9)
+	/* Raphael Mounier (Iceows): EMUI 9 cannot use CP_NAT_BITS_FLAG.
+	 * Apply this to all writers: sload and fsck can rebuild checkpoints
+	 * without the -g android preset, including fsck run by fs_mgr.
+	 */
+	c.disabled_feature |= F2FS_FEATURE_NAT_BITS;
+#endif
 	c.ndevs = 1;
 	c.blksize = 1 << DEFAULT_BLKSIZE_BITS;
 	c.blksize_bits = DEFAULT_BLKSIZE_BITS;

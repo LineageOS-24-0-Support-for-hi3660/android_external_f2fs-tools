@@ -54,7 +54,10 @@ cc_defaults {
         "-Wno-missing-field-initializers",
         "-Wno-pointer-arith",
         "-Wno-sign-compare",
-    ],
+    ] + select(soong_config_variable("f2fs_tools", "huawei_emui9"), {
+        true: ["-DF2FS_HUAWEI_EMUI9"],
+        default: [],
+    }),
     local_include_dirs: [
         "fsck",
         "include",

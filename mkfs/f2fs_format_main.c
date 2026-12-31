@@ -81,7 +81,11 @@ static void mkfs_usage()
 
 static void f2fs_show_info()
 {
+#if defined(__ANDROID__) && defined(F2FS_HUAWEI_EMUI9)
+	MSG(0, "\n    F2FS-tools: mkfs.f2fs Ver Iceows (Huawei EMUI9): %s (%s)\n\n",
+#else
 	MSG(0, "\n    F2FS-tools: mkfs.f2fs Ver: %s (%s)\n\n",
+#endif
 				F2FS_TOOLS_VERSION,
 				F2FS_TOOLS_DATE);
 
@@ -156,7 +160,10 @@ static void add_default_options(void)
 			c.feature |= F2FS_FEATURE_QUOTA_INO;
 		c.feature |= F2FS_FEATURE_PRJQUOTA;
 		c.feature |= F2FS_FEATURE_EXTRA_ATTR;
+#if !defined(__ANDROID__) || !defined(F2FS_HUAWEI_EMUI9)
+		/* The EMUI 9 F2FS driver predates fs-verity. */
 		c.feature |= F2FS_FEATURE_VERITY;
+#endif
 
 		/* enable write hitn by default */
 		c.need_whint = true;
